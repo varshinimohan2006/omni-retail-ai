@@ -44,3 +44,17 @@ flowchart LR
     DataPipeline --> BaselineModel : cleaned_df
     BaselineModel --> Dashboard : predictions
     
+```
+
+## Week 1 Deliverable
+
+Full write-up: [WEEK1.md](WEEK1.md) (brief restated, data inventory, acceptance criteria mapped to weeks)
+
+Architecture: daily sales (32,400 rows) + SKUs (60) + clickstream (1,000) + reviews (800) feed the data pipeline, which feeds three modules (forecast, inventory alerts, pricing), whose outputs feed the manager dashboard. See diagram above.
+
+### Evaluation Metrics
+| Module | Metric | Target | Current |
+| --- | --- | --- | --- |
+| Forecast | MAPE | Under 15% | 9.89% |
+| Inventory | SKUs flagged before stockout | Alert when days of cover is under lead time | 38 of 60 flagged |
+| Pricing | Expected profit change within plus/minus 10% price | Positive, guardrail respected | +19.5% |
