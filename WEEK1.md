@@ -40,3 +40,41 @@ Repo: mlflow/mlflow. Tracks parameters, metrics, and artefacts for every experim
 | Prophet (2018) | Forecast | Seasonal decomposition, explainable components |
 | M5 competition (2022) | Forecast + features | Lag/rolling features, XGBoost, baseline-first evaluation |
 | MLflow (2018) | All modules | Experiment tracking for 10+ runs |
+
+## Detailed Model Architecture (Class Diagram)
+
+```mermaid
+classDiagram
+    class DataPipeline {
+        +load_sales() DataFrame
+        +clean() DataFrame
+        +feature_engineer() DataFrame
+    }
+    class ForecastModel {
+        +train(df)
+        +predict(horizon_days) DataFrame
+        +evaluate() MAPE
+    }
+    class InventoryAlerts {
+        +days_of_cover(stock, daily_demand) float
+        +flag_skus(lead_time) DataFrame
+    }
+    class PricingEngine {
+        +elasticity(df) float
+        +optimise_price(bounds) float
+        +expected_profit_change() float
+    }
+    class Dashboard {
+        +show_kpis()
+        +show_forecast()
+        +show_alerts()
+    }
+    DataPipeline --> ForecastModel : cleaned_df
+    DataPipeline --> InventoryAlerts : stock + demand
+    DataPipeline --> PricingEngine : price + units
+    ForecastModel --> Dashboard : predictions
+    InventoryAlerts --> Dashboard : flagged SKUs
+    PricingEngine --> Dashboard : recommended prices
+```
+
+Data flow: raw CSVs enter DataPipeline, which outputs one cleaned, feature-engineered frame. Each module reads only the columns it needs and writes a small output table (forecast, alerts, pricing), which the Dashboard reads. No module calls another module directly, so each can be retrained or replaced independently.
