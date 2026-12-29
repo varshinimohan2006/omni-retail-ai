@@ -1,3 +1,4 @@
+"""Pricing module: elasticity estimation and guardrailed price optimisation."""
 import pandas as pd
 import numpy as np
 

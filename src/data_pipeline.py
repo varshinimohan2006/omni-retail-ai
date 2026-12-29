@@ -1,3 +1,4 @@
+"""Data pipeline: load, clean and feature-engineer retail CSVs."""
 import pandas as pd
 
 class DataPipeline:

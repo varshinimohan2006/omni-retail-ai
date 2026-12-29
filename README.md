@@ -58,3 +58,7 @@ Architecture: daily sales (32,400 rows) + SKUs (60) + clickstream (1,000) + revi
 | Forecast | MAPE | Under 15% | 9.89% |
 | Inventory | SKUs flagged before stockout | Alert when days of cover is under lead time | 38 of 60 flagged |
 | Pricing | Expected profit change within plus/minus 10% price | Positive, guardrail respected | +19.5% |
+
+## Architectural Overview
+
+Three layers. (1) Data layer: raw CSVs in data/ (daily sales 32,400 rows, SKUs 60, clickstream 1,000, reviews 800). (2) Model layer: src/data_pipeline.py cleans and engineers features once; src/forecast.py, src/inventory.py and src/pricing.py each read that cleaned frame and write one output CSV, so modules never call each other and can be retrained independently. (3) Presentation layer: FastAPI backend (planned Week 8) serves forecast, alerts and pricing outputs to the manager dashboard. MLflow (planned Week 4) logs every experiment across the model layer. Full detail, class diagram and literature review: WEEK1.md. Tests: tests/test_pipeline.py (6 tests).

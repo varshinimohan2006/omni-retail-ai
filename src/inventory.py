@@ -1,3 +1,4 @@
+"""Inventory module: days-of-cover calculation and reorder alerts."""
 import pandas as pd
 
 s = pd.read_csv("data/p110_daily_sales.csv", parse_dates=["date"])

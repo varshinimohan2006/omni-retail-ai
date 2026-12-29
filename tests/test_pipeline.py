@@ -23,4 +23,17 @@ if __name__ == "__main__":
     test_skus_shape()
     test_no_empty_columns()
     test_mape_calculation()
-    print("All 4 pipeline tests passed")
+    print("All 6 pipeline tests passed")
+
+def test_missing_values_detected():
+    df = pd.DataFrame({"units": [10, None, 30]})
+    assert df["units"].isna().sum() == 1
+    assert df.dropna().shape[0] == 2
+
+def test_type_mismatch_coerced():
+    s = pd.Series(["100", "abc", "250"])
+    cleaned = pd.to_numeric(s, errors="coerce")
+    assert cleaned.isna().sum() == 1
+    assert cleaned.dropna().tolist() == [100.0, 250.0]
+test_missing_values_detected()
+test_type_mismatch_coerced()

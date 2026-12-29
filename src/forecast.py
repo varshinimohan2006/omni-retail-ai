@@ -1,3 +1,4 @@
+"""Demand forecasting module: weekday-aware baseline, MAPE evaluation."""
 import pandas as pd
 import numpy as np
 
