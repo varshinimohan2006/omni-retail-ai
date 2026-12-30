@@ -1,4 +1,4 @@
-# Week 3 Day 2: Decision Tree & Random Forest
+# Week 3 Day 1 (continued): Decision Tree & Random Forest
 
 Same features and same last-60-days test split as Day 1, for a fair comparison.
 
@@ -23,10 +23,10 @@ Same features and same last-60-days test split as Day 1, for a fair comparison.
 ## Files
 
 - tree_models.py: training and evaluation script
-- w3d2_tree_models.png: predicted vs actual + feature importance
+- w3d1_tree_models.png: predicted vs actual + feature importance
 - ../../models/tree_predictions.csv: Random Forest test predictions
 - ../../models/results.csv: all model results so far
 
 ## Run
 
-py -3.12 week3\day2\tree_models.py
+py -3.12 week3\day1\tree_models.py
