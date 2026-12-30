@@ -20,8 +20,8 @@ applied to OmniRetail AI daily sales forecasting.
 - ../../models/linear_predictions.csv: actual vs predicted, test set
 
 ## Viva notes
-- R2 = 0.85: model explains 85% of variance in daily units sold;
-  remaining 15% is noise/other factors not in the features.
+- R2 = 0.92: model explains 92% of variance in daily units sold;
+  remaining 8% is noise/other factors not in the features.
 - Ridge vs Lasso: Ridge shrinks all coefficients, better when many
   correlated features; Lasso zeroes some out, better for feature
   selection when only few features matter.
